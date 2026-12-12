@@ -188,8 +188,8 @@ def hargreaves(tmean, tmax, tmin, lat, k=0.0135, method=0, clip_zero=True):
     -----
     Method = 0; Based on equation (8-16) in :cite:t:`jensen_evaporation_2016`.
 
-    .. math:: PET = k \\frac{R_a (T_{mean}+17.8)\\sqrt{(T_{max}-T_{min})}}\
-        {\\lambda}
+    .. math:: PET = 0.0023 \\frac{k}{0.0135} \\frac{R_a (T_{mean}+17.8)\
+        \\sqrt{(T_{max}-T_{min})}}{\\lambda}
 
     Method = 1; Based on :cite:t:`mcmahon_estimating_2013`.
 
