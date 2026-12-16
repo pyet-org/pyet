@@ -4,8 +4,7 @@ from numpy import arccos, clip, cos, exp, isnan, log, nanmax, pi, sin, tan, wher
 from pandas import Series, to_numeric
 from xarray import DataArray
 
-# Specific heat of air [MJ kg-1 °C-1]
-CP = 1.013 * 10**-3
+from .constants import CP
 
 
 def calc_psy(pressure, tmean=None):

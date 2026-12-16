@@ -2,11 +2,12 @@
 
 """
 
-from numpy import sqrt, log
-from xarray import DataArray
+from numpy import log, sqrt
 from pandas import Series
-from .meteo_utils import extraterrestrial_r, calc_press, calc_psy, calc_vpc, calc_lambda
-from .utils import get_index, check_rad, clip_zeros, pet_out, check_rh
+from xarray import DataArray
+
+from .meteo_utils import calc_lambda, calc_press, calc_psy, calc_vpc, extraterrestrial_r
+from .utils import check_rad, check_rh, clip_zeros, get_index, pet_out
 
 
 def turc(tmean, rs, rh, k=0.013, clip_zero=True):
