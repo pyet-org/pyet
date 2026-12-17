@@ -1,7 +1,7 @@
 """The meteo_utils module contains utility functions for meteorological data."""
 
 from numpy import arccos, clip, cos, exp, isnan, log, nanmax, pi, sin, tan, where
-from pandas import Series, to_numeric
+from pandas import Series
 from xarray import DataArray
 
 from .constants import CP
@@ -274,7 +274,7 @@ def calc_ea(tmean=None, tmax=None, tmin=None, rhmax=None, rhmin=None, rh=None, e
 
 
 def day_of_year(tindex):
-    """Day of the year (1-365) based on pandas.Index.
+    """Day of the year (1-366) based on pandas.Index.
 
     Parameters
     ----------
@@ -285,7 +285,7 @@ def day_of_year(tindex):
     array_like with ints specifying day of year.
 
     """
-    return Series(to_numeric(tindex.strftime("%j")), tindex, dtype=int)
+    return Series(tindex.dayofyear, tindex, dtype=int)
 
 
 def solar_declination(j):
