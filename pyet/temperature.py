@@ -267,11 +267,7 @@ def hamon(
         pet = c * (dl / 12) ** 2 * pt
     elif method == 2:
         pet = (
-            cc
-            * (dl / 12)
-            * 1
-            / (tmean + 273.3)
-            * exp((17.26939 * tmean) / (tmean + 273.3))
+            cc * (dl / 12) / (tmean + 273.3) * exp((17.26939 * tmean) / (tmean + 237.3))
         )
     elif method == 3:
         es = calc_es(tmean, tmax, tmin)
