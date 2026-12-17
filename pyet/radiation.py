@@ -40,11 +40,11 @@ def turc(tmean, rs, rh, k=0.013, clip_zero=True):
     -----
     Based on equation S9.10 and S9.11 in :cite:t:`mcmahon_estimating_2013`.
 
-    .. math:: PET=k(\\frac{T_{mean}}{T_{mean}+15})(23.88R_s+50)0.013;
+    .. math:: PET=k(\\frac{T_{mean}}{T_{mean}+15})(23.88R_s+50);
         for RH>50
 
     .. math:: PET=k(1+\\frac{50-RH}{70})(\\frac{T_{mean}}{T_{mean}+15})
-        (23.88R_s+50)0.013; for RH<50
+        (23.88R_s+50); for RH<50
 
     """
     c = tmean / tmean
@@ -261,7 +261,7 @@ def fao_24(
     .. math:: PE = \\frac{- 0.3 \\Delta + R_s (1-\\alpha) w}\
         {\\lambda(\\Delta +\\gamma)}
     .. math:: w = 1.066-0.13*\\frac{rh}{100}+0.045*u_2-0.02*\\frac{rh}{100}\
-        *u_2-3.15*(\\frac{rh}{100})^2-0.0011*u_2
+        *u_2-3.15*(\\frac{rh}{100})^2-0.0011*u_2 **2
 
     """
     pressure = calc_press(elevation, pressure)
