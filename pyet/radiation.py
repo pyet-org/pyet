@@ -99,11 +99,11 @@ def jensen_haise(tmean, rs=None, cr=0.025, tx=-3, lat=None, method=0, clip_zero=
     lambd = calc_lambda(tmean)
     if method == 0:
         if rs is None:
-            raise Exception("If you choose method == 0, provide rs!")
+            raise Exception("If you choose method = 0, provide rs!")
         pet = check_rad(rs) / lambd * cr * (tmean - tx)
     elif method == 1:
         if lat is None:
-            raise Exception("If you choose method == 1, provide lat!")
+            raise Exception("If you choose method = 1, provide lat!")
         index = get_index(tmean)
         ra = extraterrestrial_r(index, lat)
         pet = ra * (tmean + 5) / 68 / lambd
@@ -271,7 +271,7 @@ def fao_24(
         + 0.045 * wind
         - 0.02 * rh / 100 * wind
         - 0.315 * (rh / 100) ** 2
-        - 0.0011 * wind
+        - 0.0011 * wind**2
     )
     pet = -0.3 + dlt / (dlt + gamma) * check_rad(rs) * (1 - albedo) * w / lambd
     pet = clip_zeros(pet, clip_zero)
