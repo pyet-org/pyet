@@ -254,6 +254,10 @@ def fao_24(
     --------
     >>> pet_fao24 = fao_24(tmean, wind, rs, rh, elevation=elevation)
 
+    Notes
+    -----
+    Based on equations 11-12 in :cite:t:`xu_evaluation_2000`.
+
     .. math:: PE = \\frac{- 0.3 \\Delta + R_s (1-\\alpha) w}\
         {\\lambda(\\Delta +\\gamma)}
     .. math:: w = 1.066-0.13*\\frac{rh}{100}+0.045*u_2-0.02*\\frac{rh}{100}\
