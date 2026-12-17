@@ -208,6 +208,16 @@ class TestFAO56(unittest.TestCase):
         doyr = [183, 184, 185, 186, 187, 188, 189, 190, 191, 192]
         self.assertEqual(doy1, doyr, 1)
 
+    def test_day_of_year_leap_year_and_subdaily(self):
+        # 31 December is day 366 in a leap year, 365 otherwise.
+        dindex = DatetimeIndex(["2020-02-29", "2020-12-31", "2021-12-31"])
+        self.assertEqual(et.day_of_year(dindex).tolist(), [60, 366, 365])
+        # Sub-daily timestamps share the day of the year of their date.
+        hindex = date_range("2020-12-31 18:00", periods=3, freq="6h")
+        doy = et.day_of_year(hindex)
+        self.assertEqual(doy.tolist(), [366, 1, 1])
+        self.assertTrue(doy.index.equals(hindex))
+
     def test_extraterrestrial_r(self):
         # Based on Example 8, p. 47 FAO.
         extrar = et.extraterrestrial_r(DatetimeIndex(["2015-09-03"]), -0.35)
