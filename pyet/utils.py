@@ -1,15 +1,17 @@
 import numpy
-from pandas import Series, DatetimeIndex
+from pandas import DatetimeIndex, Series
 from xarray import DataArray
 
 
 def show_versions():
     """Method to print the version of dependencies."""
-    from pyet import __version__ as ps_version
-    from pandas import __version__ as pd_version
-    from numpy import __version__ as np_version
     from sys import version as os_version
+
+    from numpy import __version__ as np_version
+    from pandas import __version__ as pd_version
     from xarray import __version__ as xr_version
+
+    from pyet import __version__ as ps_version
 
     msg = (
         f"Python version: {os_version}\n"
@@ -73,7 +75,7 @@ def check_lat(lat, shape=None):
         lat1 = lat
     else:
         if isinstance(lat, (float, int)) and (len(shape) > 1):
-            raise ValueError(f"lat must be a shaped as 2D DataArray")
+            raise ValueError("lat must be a shaped as 2D DataArray")
         lat1 = lat.values
     if not (-1.6 < numpy.mean(lat1) < 1.6):
         raise Exception(

@@ -15,6 +15,11 @@ import sys
 from datetime import date
 
 import requests
+from dataclasses import dataclass, field
+
+import sphinxcontrib.bibtex.plugin
+from sphinxcontrib.bibtex.style.referencing import BracketStyle
+from sphinxcontrib.bibtex.style.referencing.author_year import AuthorYearReferenceStyle
 
 year = date.today().strftime("%Y")
 
@@ -24,7 +29,8 @@ sys.path.insert(0, os.path.abspath("."))
 url = "https://api.zotero.org/groups/4846265/collections/M9ZRDX2U/items/"
 params = {"format": "bibtex", "style": "apa", "limit": 100}
 
-r = requests.get(url=url, params=params)
+r = requests.get(url=url, params=params, timeout=30)
+r.raise_for_status()
 with open("references.bib", mode="w") as file:
     file.write(r.text)
 
@@ -32,14 +38,16 @@ with open("references.bib", mode="w") as file:
 url = "https://api.zotero.org/groups/4846265/collections/UR7PHVDK/items/"
 params = {"format": "bibtex", "style": "apa", "limit": 100}
 
-r = requests.get(url=url, params=params)
+r = requests.get(url=url, params=params, timeout=30)
+r.raise_for_status()
 with open("publications.bib", mode="w") as file:
     file.write(r.text)
 
 # -- Project information -----------------------------------------------------
 
 project = "pyet"
-copyright = "{}, M. Vremec, R.A. Collenteur".format(year)
+language = "en"
+copyright = f"{year}, M. Vremec, R.A. Collenteur"
 author = "M. Vremec, R.A. Collenteur"
 
 # -- General configuration ---------------------------------------------------
@@ -67,12 +75,6 @@ extensions = [
 
 # Create custom bracket style with round brackets
 # From https://sphinxcontrib-bibtex.readthedocs.io/en/latest/usage.html
-
-from dataclasses import dataclass, field
-import sphinxcontrib.bibtex.plugin
-
-from sphinxcontrib.bibtex.style.referencing import BracketStyle
-from sphinxcontrib.bibtex.style.referencing.author_year import AuthorYearReferenceStyle
 
 
 def bracket_style() -> BracketStyle:
@@ -109,7 +111,7 @@ root_doc = "index"
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ["_build", "**.ipynb_checkpoints"]
+exclude_patterns = ["_build", "**/.ipynb_checkpoints"]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -145,7 +147,6 @@ html_theme_options = {
 }
 
 autosummary_generate = True
-numpydoc_show_class_members = False
 
 # Example configuration for intersphinx: refer to the Python standard library.
 intersphinx_mapping = {

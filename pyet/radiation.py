@@ -2,11 +2,12 @@
 
 """
 
-from numpy import sqrt, log
-from xarray import DataArray
+from numpy import log, sqrt
 from pandas import Series
-from .meteo_utils import extraterrestrial_r, calc_press, calc_psy, calc_vpc, calc_lambda
-from .utils import get_index, check_rad, clip_zeros, pet_out, check_rh
+from xarray import DataArray
+
+from .meteo_utils import calc_lambda, calc_press, calc_psy, calc_vpc, extraterrestrial_r
+from .utils import check_rad, check_rh, clip_zeros, get_index, pet_out
 
 
 def turc(tmean, rs, rh, k=0.013, clip_zero=True):
@@ -39,11 +40,11 @@ def turc(tmean, rs, rh, k=0.013, clip_zero=True):
     -----
     Based on equation S9.10 and S9.11 in :cite:t:`mcmahon_estimating_2013`.
 
-    .. math:: PET=k(\\frac{T_{mean}}{T_{mean}+15})(23.88R_s+50)0.013;
+    .. math:: PET=k(\\frac{T_{mean}}{T_{mean}+15})(23.88R_s+50);
         for RH>50
 
     .. math:: PET=k(1+\\frac{50-RH}{70})(\\frac{T_{mean}}{T_{mean}+15})
-        (23.88R_s+50)0.013; for RH<50
+        (23.88R_s+50); for RH<50
 
     """
     c = tmean / tmean
@@ -92,20 +93,20 @@ def jensen_haise(tmean, rs=None, cr=0.025, tx=-3, lat=None, method=0, clip_zero=
 
     Method = 1: Based on :cite:t:`oudin_which_2005`.
 
-    .. math:: PET = \\frac{R_a(T_{mean}+5)}{68\\lambda}
+    .. math:: PET = \\frac{R_a T_{mean}}{40\\lambda}
 
     """
     lambd = calc_lambda(tmean)
     if method == 0:
         if rs is None:
-            raise Exception("If you choose method == 0, provide rs!")
+            raise Exception("If you choose method = 0, provide rs!")
         pet = check_rad(rs) / lambd * cr * (tmean - tx)
     elif method == 1:
         if lat is None:
-            raise Exception("If you choose method == 1, provide lat!")
+            raise Exception("If you choose method = 1, provide lat!")
         index = get_index(tmean)
         ra = extraterrestrial_r(index, lat)
-        pet = ra * (tmean + 5) / 68 / lambd
+        pet = ra * tmean / 40 / lambd
     else:
         raise Exception("Method can be either 0 or 1.")
     pet = clip_zeros(pet, clip_zero)
@@ -188,8 +189,8 @@ def hargreaves(tmean, tmax, tmin, lat, k=0.0135, method=0, clip_zero=True):
     -----
     Method = 0; Based on equation (8-16) in :cite:t:`jensen_evaporation_2016`.
 
-    .. math:: PET = k \\frac{R_a (T_{mean}+17.8)\\sqrt{(T_{max}-T_{min})}}\
-        {\\lambda}
+    .. math:: PET = 0.0023 \\frac{k}{0.0135} \\frac{R_a (T_{mean}+17.8)\
+        \\sqrt{(T_{max}-T_{min})}}{\\lambda}
 
     Method = 1; Based on :cite:t:`mcmahon_estimating_2013`.
 
@@ -253,10 +254,14 @@ def fao_24(
     --------
     >>> pet_fao24 = fao_24(tmean, wind, rs, rh, elevation=elevation)
 
+    Notes
+    -----
+    Based on equations 11-12 in :cite:t:`xu_evaluation_2000`.
+
     .. math:: PE = \\frac{- 0.3 \\Delta + R_s (1-\\alpha) w}\
         {\\lambda(\\Delta +\\gamma)}
     .. math:: w = 1.066-0.13*\\frac{rh}{100}+0.045*u_2-0.02*\\frac{rh}{100}\
-        *u_2-3.15*(\\frac{rh}{100})^2-0.0011*u_2
+        *u_2-3.15*(\\frac{rh}{100})^2-0.0011*u_2 **2
 
     """
     pressure = calc_press(elevation, pressure)
@@ -270,7 +275,7 @@ def fao_24(
         + 0.045 * wind
         - 0.02 * rh / 100 * wind
         - 0.315 * (rh / 100) ** 2
-        - 0.0011 * wind
+        - 0.0011 * wind**2
     )
     pet = -0.3 + dlt / (dlt + gamma) * check_rad(rs) * (1 - albedo) * w / lambd
     pet = clip_zeros(pet, clip_zero)

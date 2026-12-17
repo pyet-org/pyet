@@ -6,13 +6,9 @@ from numpy import clip, newaxis, sqrt
 from pandas import Series
 from xarray import DataArray
 
+from .constants import STEFAN_BOLTZMANN_DAY
 from .meteo_utils import calc_ea, daylight_hours, extraterrestrial_r
 from .utils import check_rad, get_index, vectorize
-
-# Stefan Boltzmann constant - hourly [MJm-2K-4h-1]
-STEFAN_BOLTZMANN_HOUR = 2.042 * 10**-10
-# Stefan Boltzmann constant - daily [MJm-2K-4d-1]
-STEFAN_BOLTZMANN_DAY = 4.903 * 10**-9
 
 
 def calc_rad_net(

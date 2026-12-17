@@ -2,12 +2,12 @@
 
 """
 
-from numpy import exp, pi, asarray, newaxis
+from numpy import asarray, exp, newaxis, pi
 from pandas import date_range
 from xarray import DataArray
 
-from .meteo_utils import daylight_hours, calc_ea, calc_es, calc_e0
-from .utils import get_index, check_lat, clip_zeros, check_rh, pet_out
+from .meteo_utils import calc_e0, calc_ea, calc_es, daylight_hours
+from .utils import check_lat, check_rh, clip_zeros, get_index, pet_out
 
 
 def blaney_criddle(
@@ -267,11 +267,7 @@ def hamon(
         pet = c * (dl / 12) ** 2 * pt
     elif method == 2:
         pet = (
-            cc
-            * (dl / 12)
-            * 1
-            / (tmean + 273.3)
-            * exp((17.26939 * tmean) / (tmean + 273.3))
+            cc * (dl / 12) / (tmean + 273.3) * exp((17.26939 * tmean) / (tmean + 237.3))
         )
     elif method == 3:
         es = calc_es(tmean, tmax, tmin)
