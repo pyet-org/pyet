@@ -77,14 +77,14 @@ class Testr(unittest.TestCase):
         full((3, 3), elevation),
         coords=[("y", range(y_dim)), ("x", range(x_dim))],
     )
-    # Covert pandas Series to xarray DataArray
+    # Convert pandas Series to xarray DataArray
     tmax_xr = tile(tmax.values[:, newaxis, newaxis], (1, x_dim, y_dim))
     tmax_xr = DataArray(
         tmax_xr,
         coords={"time": tmax.index, "y": range(y_dim), "x": range(x_dim)},
         dims=["time", "y", "x"],
     )
-    # Covert pandas Series to xarray DataArray
+    # Convert pandas Series to xarray DataArray
     tmin_xr = tile(tmin.values[:, newaxis, newaxis], (1, x_dim, y_dim))
     tmin_xr = DataArray(
         tmin_xr,
