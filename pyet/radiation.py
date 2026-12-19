@@ -387,7 +387,7 @@ def makkink_knmi(tmean, rs, clip_zero=True):
     Notes
     ----
     This method is only applicable to the Netherlands (~sea level) due to some
-    emperical values. Calculating the Makkink evaporation with the original
+    empirical values. Calculating the Makkink evaporation with the original
     formula is more suitable for general purposes. To obtain the same value as
     EV24 round the value up to one decimal.
     """

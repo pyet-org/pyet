@@ -1204,7 +1204,7 @@ def calculate_all(
 def _lambda_gamma_dlt_ea_es(
     velevation, vpressure, vtmean, vtmax, vtmin, vrhmax, vrhmin, vrh, vea
 ):
-    """Just ot avoid duplicated rows."""
+    """Just to avoid duplicated rows."""
     vpressure = calc_press(velevation, vpressure)
     gamma = calc_psy(vpressure)
     dlt = calc_vpc(vtmean)

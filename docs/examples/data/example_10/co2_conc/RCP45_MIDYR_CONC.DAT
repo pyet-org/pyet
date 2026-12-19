@@ -9,7 +9,7 @@ FILE PRODUCED BY:  RCP Concentration Calculation & Data Group, M. Meinshausen, S
 DOCUMENTATION:     M. Meinshausen, S. Smith et al. "The RCP GHG concentrations and their extension from 1765 to 2500", in prep., Climatic Change.
 CMIP5 INFO:        http://cmip-pcmdi.llnl.gov/cmip5/
 RCP DATABASE:      http://www.iiasa.ac.at/web-apps/tnt/RcpDb
-FURTHER INFO:      For data sources, aknowledgements and further information, see http://www.pik-potsdam.de/~mmalte/rcps
+FURTHER INFO:      For data sources, acknowledgements and further information, see http://www.pik-potsdam.de/~mmalte/rcps
 NOTE:              RCP4.5 starts 2005; 20th century data and earlier is provided for convenience.
 
 COLUMN_DESCRIPTION________________________________________
