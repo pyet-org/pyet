@@ -3,41 +3,34 @@
 """
 
 import pandas
-
 from numpy import exp, newaxis
 
+from .constants import CP
 from .meteo_utils import (
+    calc_ea,
+    calc_es,
     calc_lambda,
     calc_press,
     calc_psy,
-    calc_vpc,
-    calc_ea,
-    calc_es,
-    calc_rho,
-    calc_res_surf,
     calc_res_aero,
+    calc_res_surf,
+    calc_rho,
+    calc_vpc,
     day_of_year,
 )
-from .radiation import (
-    jensen_haise,
-    turc,
-    mcguinness_bordne,
-    hargreaves,
-    fao_24,
-    abtew,
-    makkink,
-    oudin,
-)
-from .temperature import blaney_criddle, romanenko, linacre, haude, hamon
 from .rad_utils import calc_rad_net
-from .utils import clip_zeros, get_index, check_rh, pet_out
-
-# Specific heat of air [MJ kg-1 °C-1]
-CP = 1.013 * 10**-3
-# Stefan Boltzmann constant - hourly [MJm-2K-4h-1]
-STEFAN_BOLTZMANN_HOUR = 2.042 * 10**-10
-# Stefan Boltzmann constant - daily [MJm-2K-4d-1]
-STEFAN_BOLTZMANN_DAY = 4.903 * 10**-9
+from .radiation import (
+    abtew,
+    fao_24,
+    hargreaves,
+    jensen_haise,
+    makkink,
+    mcguinness_bordne,
+    oudin,
+    turc,
+)
+from .temperature import blaney_criddle, hamon, haude, linacre, romanenko
+from .utils import check_rh, clip_zeros, get_index, pet_out
 
 
 def penman(
@@ -1211,7 +1204,7 @@ def calculate_all(
 def _lambda_gamma_dlt_ea_es(
     velevation, vpressure, vtmean, vtmax, vtmin, vrhmax, vrhmin, vrh, vea
 ):
-    """Just ot avoid duplicated rows."""
+    """Just to avoid duplicated rows."""
     vpressure = calc_press(velevation, vpressure)
     gamma = calc_psy(vpressure)
     dlt = calc_vpc(vtmean)

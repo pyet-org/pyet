@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
-
-from spotpy.objectivefunctions import kge, rsquared, bias
+from spotpy.objectivefunctions import bias, kge, rsquared
 
 cm1 = 1 / 2.54  # centimeters in inches
 figw_1c = 8.5 * cm1  # maximum width for 1 column

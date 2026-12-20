@@ -33,8 +33,4 @@ easily. To update, open a Windows command screen or a Mac terminal and type:
 Dependencies
 ------------
 pyet depends on a number of Python packages, which are all automatically
-installed when using the pip install manager. The following packages are
-necessary for the installation of pyet:
-
-.. include:: ../../requirements.txt
-    :literal:
+installed when using the pip install manager.
