@@ -54,3 +54,16 @@ class TestReferenceValues(unittest.TestCase):
                 # 0.007 and 0.004 per km/d are rounded 0.605 and 0.345 per m/s
                 ratio = float(pet.iloc[i]) / float(expected.iloc[i])
                 self.assertAlmostEqual(ratio, 1.0, 2)
+
+    def test_fao_24(self):
+        # Worked example of the radiation method in Doorenbos and Pruitt (1977), FAO
+        # Irrigation and Drainage Paper 24, pp. 9-11: Cairo, July, Rs = 11.2 mm/d,
+        # ETo = 8.4 mm/d (read from a graph). RHmean for the same case is on p. 19 and
+        # daytime wind in the boxed example on p. 20.
+        index = DatetimeIndex(["1977-07-15"])
+        tmean = Series([28.5], index=index)
+        wind = Series([3.2], index=index)
+        rh = Series([55.0], index=index)
+        rs = Series([11.2 * 2.45], index=index)
+        pet = et.fao_24(tmean, wind, rs, rh, elevation=95)
+        self.assertAlmostEqual(float(pet.iloc[0]), 8.4, 1)
