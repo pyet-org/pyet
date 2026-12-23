@@ -50,8 +50,8 @@ def penman(
     n=None,
     nn=None,
     rso=None,
-    aw=1,
-    bw=0.537,
+    aw=2.626,
+    bw=1.381,
     a=1.35,
     b=-0.35,
     ea=None,
@@ -99,9 +99,9 @@ def penman(
     rso: float or pandas.Series or xarray.DataArray, optional
         clear-sky solar radiation [MJ m-2 day-1].
     aw: float, optional
-        wind coefficient [-].
+        wind coefficient [mm d-1 kPa-1].
     bw: float, optional
-        wind coefficient [-].
+        wind coefficient [mm d-1 kPa-1 (m s-1)-1].
     a: float, optional
         empirical coefficient for Net Long-Wave radiation [-].
     b: float, optional
@@ -135,6 +135,11 @@ def penman(
 
     .. math:: PET = \\frac{\\frac{\\Delta (R_n-G)}{\\lambda} +
         \\gamma (a_w + b_w u_2) (e_s-e_a)}{(\\Delta +\\gamma)}
+
+    The defaults are the wind function of :cite:t:`penman_natural_1948` for vapour
+    pressure in kPa and wind speed in m/s. In the literature it is also written as
+    6.43 (1 + 0.537 u_2) / lambda; the coefficients 1 and 0.537 are only valid
+    together with the factor 6.43 / lambda (about 2.62).
 
     """
     pressure, gamma, dlt, lambd, ea, es = _lambda_gamma_dlt_ea_es(
