@@ -221,7 +221,7 @@ def hargreaves(tmean, tmax, tmin, lat, k=0.0135, method=0, clip_zero=True):
 
 
 def fao_24(
-    tmean, wind, rs, rh, pressure=None, elevation=None, albedo=0.23, clip_zero=True
+    tmean, wind, rs, rh, pressure=None, elevation=None, albedo=0, clip_zero=True
 ):
     """Potential evapotranspiration calculated according to
     :cite:t:`jensen_evapotranspiration_1990`.
@@ -231,7 +231,7 @@ def fao_24(
     tmean: pandas.Series or xarray.DataArray
         average day temperature [°C].
     wind: pandas.Series xarray.DataArray
-        mean day wind speed [m/s].
+        mean daytime wind speed at 2 m [m/s].
     rs: pandas.Series xarray.DataArray
         incoming solar radiation [MJ m-2 d-1].
     rh: pandas.Series or xarray.DataArray
@@ -241,7 +241,8 @@ def fao_24(
     elevation: float/xarray.DataArray, optional
         the site elevation [m].
     albedo: float/xarray.DataArray, optional
-        surface albedo [-].
+        surface albedo [-]. Not part of the published method, which uses incoming
+        solar radiation, so the default is 0.
     clip_zero: bool, optional
         if True, replace all negative values with 0.
 
@@ -258,10 +259,10 @@ def fao_24(
     -----
     Based on equations 11-12 in :cite:t:`xu_evaluation_2000`.
 
-    .. math:: PE = \\frac{- 0.3 \\Delta + R_s (1-\\alpha) w}\
-        {\\lambda(\\Delta +\\gamma)}
+    .. math:: PE = - 0.3 + \\frac{\\Delta}{\\Delta +\\gamma}\
+        \\frac{R_s (1-\\alpha)}{\\lambda} w
     .. math:: w = 1.066-0.13*\\frac{rh}{100}+0.045*u_2-0.02*\\frac{rh}{100}\
-        *u_2-3.15*(\\frac{rh}{100})^2-0.0011*u_2 **2
+        *u_2-0.315*(\\frac{rh}{100})^2-0.0011*u_2^2
 
     """
     pressure = calc_press(elevation, pressure)
