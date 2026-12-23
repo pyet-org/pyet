@@ -865,12 +865,15 @@ def kimberly_penman(
 
     Notes
     -----
-    Following :cite:t:`oudin_which_2005`.
+    Following :cite:t:`wright_new_1982`, with the wind function coefficients for
+    wind speed in m/s as in :cite:t:`jensen_evapotranspiration_1990`. The day of the
+    year is not shifted by 182 days for the southern hemisphere, so the wind function
+    is only valid for the northern hemisphere.
 
-    .. math:: PET = \\frac{\\Delta (R_n-G)+ \\gamma (e_s-e_a) w}
+    .. math:: PET = \\frac{\\Delta (R_n-G)+ 6.43 \\gamma (e_s-e_a) w}
         {\\lambda(\\Delta +\\gamma)}
-    .. math:: w =  u_2 * (0.4 + 0.14 * exp(-(\\frac{J_D-173}{58})^2)) +
-            (0.605 + 0.345 * exp(-(\\frac{J_D-243}{80})^2))
+    .. math:: w = 0.4 + 1.4 * exp(-(\\frac{J_D-173}{58})^2) +
+            (0.605 + 0.345 * exp(-(\\frac{J_D-243}{80})^2)) * u_2
 
     """
     pressure, gamma, dlt, lambd, ea, es = _lambda_gamma_dlt_ea_es(
@@ -904,15 +907,13 @@ def kimberly_penman(
     j = day_of_year(tindex)
     if len(wind.shape) == 3:
         j = j[:, newaxis, newaxis]
-    w = wind * (
-        0.4
-        + 0.14 * exp(-(((j - 173) / 58) ** 2))
-        + (0.605 + 0.345 * exp((j - 243) / 80) ** 2)
-    )
+    aw = 0.4 + 1.4 * exp(-(((j - 173) / 58) ** 2))
+    bw = 0.605 + 0.345 * exp(-(((j - 243) / 80) ** 2))
+    w = aw + bw * wind
 
     den = lambd * (dlt + gamma)
     num1 = dlt * (rn - g) / den
-    num2 = gamma * (es - ea) * w / den
+    num2 = 6.43 * gamma * (es - ea) * w / den
     pet = num1 + num2
     pet = clip_zeros(pet, clip_zero)
     return pet_out(tmean, pet, "Kimberly_Penman")
