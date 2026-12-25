@@ -2,7 +2,7 @@
 
 """
 
-from numpy import asarray, exp, newaxis, pi
+from numpy import asarray, exp, ndim, newaxis, pi
 from pandas import date_range
 from xarray import DataArray
 
@@ -94,18 +94,20 @@ def blaney_criddle(
     index = get_index(tmean)
     if nn is None:
         nn = daylight_hours(index, lat)
+    py_given = py is not None
     if py is None:
         nn_sum = sum(daylight_hours(date_range("2000-1-1", "2000-12-31"), lat))
         py = nn / nn_sum * 100
-    if isinstance(tmean, DataArray) and len(py.shape) == 1:
+    if isinstance(tmean, DataArray) and ndim(py) == 1:
         py = py[:, None, None]
     if method == 0:
         pet = a + b * (py * (0.457 * tmean + 8.128))
     elif method == 1:
         pet = k * py * (0.46 * tmean + 8.13)
     elif method == 2:
-        nn_sum = sum(daylight_hours(date_range("2000-1-1", "2000-12-31"), lat))
-        py = n / nn_sum * 100
+        if not py_given:
+            nn_sum = sum(daylight_hours(date_range("2000-1-1", "2000-12-31"), lat))
+            py = n / nn_sum * 100
         if isinstance(rhmin, DataArray) and len(nn.shape) == 1:
             nn = nn[:, None, None]
         k1 = 0.0043 * rhmin - n / nn - 1.41
@@ -170,7 +172,7 @@ def haude(tmean, rh, k=1, clip_zero=True):
     index = get_index(tmean)
     fk1 = asarray([fk[x - 1] for x in index.month])
     if len(tmean.shape) > 1:
-        f = fk1[:, newaxis, newaxis] * (tmean / tmean)
+        f = fk1[:, newaxis, newaxis] * (tmean * 0 + 1)
     else:
         f = fk1
     pet = k * f * (e0 - ea) * 10  # kPa to hPa
@@ -241,12 +243,12 @@ def hamon(
 
     where
 
-    .. math:: pt = 4.95 \\frac{exp(0.062T_{mean})}{16}
+    .. math:: pt = 4.95 \\frac{exp(0.062T_{mean})}{100}
 
     Method = 2; Based on equation 12 in cite:t:`ansorge_performance_2019`.
 
     .. math:: PET = cc\\frac{DL}{12} \\frac{1}{T_{mean} + 273.3}
-        exp(\\frac{17.27T_{mean}}{T_{mean} + 273.3})
+        exp(\\frac{17.27T_{mean}}{T_{mean} + 237.3})
 
     Method = 3; Based on cite:t:`rosenberry_comparison_2004`.
 
@@ -258,7 +260,7 @@ def hamon(
     # Use transpose to work with lat either as int or xarray.DataArray
     dl = daylight_hours(index, lat)
     if len(dl.shape) < len(tmean.shape):
-        dl = tmean / tmean * dl[:, newaxis, newaxis]
+        dl = (tmean * 0 + 1) * dl[:, newaxis, newaxis]
     if method == 0:
         pet = k * (dl / 12) ** 2 * exp(tmean / 16)
     elif method == 1:
@@ -316,7 +318,7 @@ def romanenko(
     -----
     Based on equation 11 in :cite:p:`xu_evaluation_2001`.
 
-    .. math:: PET=k(1 + (\\frac{T_{mean}}{25})^2 (1 - \\frac{e_a}{e_s})
+    .. math:: PET=k(1 + \\frac{T_{mean}}{25})^2 (1 - \\frac{e_a}{e_s})
 
     """
     ea = calc_ea(
@@ -343,8 +345,8 @@ def linacre(tmean, elevation, lat, tdew=None, tmax=None, tmin=None, clip_zero=Tr
         average day temperature [°C].
     elevation: array_like
         the site elevation [m].
-    lat: array_like, optional
-        the site latitude [°].
+    lat: float or array_like
+        the site latitude [rad].
     tdew: pandas.Series or array_like, optional
         mean dew-point temperature [°C].
     tmax: pandas.Series or array_like, optional
@@ -368,6 +370,9 @@ def linacre(tmean, elevation, lat, tdew=None, tmax=None, tmin=None, clip_zero=Tr
     Based on equation 5 in :cite:p:`xu_evaluation_2001`.
 
     .. math:: PET = \\frac{\\frac{500 T_m}{(100-lat)}+15 (T_a-T_d)}{80-T_a}
+
+    , where :math:`T_a` is tmean, :math:`T_d` is tdew, :math:`T_m = T_a +
+    0.006 elevation` and lat is the latitude converted to degrees.
 
     """
     if tdew is None and tmax is None and tmin is None:

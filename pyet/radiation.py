@@ -47,7 +47,7 @@ def turc(tmean, rs, rh, k=0.013, clip_zero=True):
         (23.88R_s+50); for RH<50
 
     """
-    c = tmean / tmean
+    c = tmean * 0 + 1  # ones, also where tmean is 0
     c = c.where(check_rh(rh) >= 50, 1 + (50 - rh) / 70)
     pet = k * c * tmean / (tmean + 15) * (check_rad(rs) * 23.88 + 50)
     pet = clip_zeros(pet, clip_zero)
@@ -83,7 +83,7 @@ def jensen_haise(tmean, rs=None, cr=0.025, tx=-3, lat=None, method=0, clip_zero=
 
     Examples
     --------
-    >>> pet_jh = jensen_haise(tmean, lat)
+    >>> pet_jh = jensen_haise(tmean, rs)
 
     Notes
     -----

@@ -77,7 +77,7 @@ def calc_rad_net(
     bs1: float, optional
         empirical coefficient for extraterrestrial radiation [-]
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
 
     Returns
     -------

@@ -1,6 +1,19 @@
 """The meteo_utils module contains utility functions for meteorological data."""
 
-from numpy import arccos, clip, cos, exp, isnan, log, nanmax, pi, sin, tan, where
+from numpy import (
+    arccos,
+    clip,
+    cos,
+    exp,
+    isnan,
+    isscalar,
+    log,
+    nanmax,
+    pi,
+    sin,
+    tan,
+    where,
+)
 from pandas import Series
 from xarray import DataArray
 
@@ -449,7 +462,7 @@ def calc_res_surf(
     resistance [s / m]
 
     """
-    if r_s:
+    if r_s is not None:
         return r_s
     else:
         fco2 = 1 + srs * (co2 - 300)
@@ -481,6 +494,8 @@ def calc_laieff(lai=None, lai_eff=0):
         return 0.5 * lai
     if lai_eff == 1:
         return lai / (0.3 * lai + 1.2)
+    if isscalar(lai) and lai_eff in (2, 3):
+        return calc_laieff(Series([float(lai)]), lai_eff).iloc[0]
     if lai_eff == 2:
         laie = lai.copy()
         laie[(lai > 2) & (lai < 4)] = 2
