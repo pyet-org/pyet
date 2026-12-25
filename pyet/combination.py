@@ -111,7 +111,7 @@ def penman(
     albedo: float, optional
         surface albedo [-].
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
     as1: float, optional
         regression constant,  expressing the fraction of extraterrestrial reaching the
         earth on overcast days (n = 0) [-].
@@ -251,7 +251,7 @@ def pm_asce(
     albedo: float, optional
         surface albedo [-].
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
     as1: float, optional
         regression constant,  expressing the fraction of extraterrestrial reaching the
         earth on overcast days (n = 0) [-].
@@ -425,7 +425,7 @@ def pm(
     albedo: float, optional
         surface albedo [-].
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
     as1: float, optional
         regression constant,  expressing the fraction of extraterrestrial reaching the
         earth on overcast days (n = 0) [-].
@@ -585,7 +585,7 @@ def pm_fao56(
     albedo: float, optional
         surface albedo [-].
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
     as1: float, optional
         regression constant,  expressing the fraction of extraterrestrial reaching the
         earth on overcast days (n = 0) [-].
@@ -716,7 +716,7 @@ def priestley_taylor(
     albedo: float, optional
         surface albedo [-].
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
     as1: float, optional
         regression constant,  expressing the fraction of extraterrestrial reaching the
         earth on overcast days (n = 0) [-].
@@ -844,7 +844,7 @@ def kimberly_penman(
     albedo: float, optional
         surface albedo [-].
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
     as1: float, optional
         regression constant,  expressing the fraction of extraterrestrial reaching the
         earth on overcast days (n = 0) [-].
@@ -1018,7 +1018,7 @@ def thom_oliver(
     albedo: float, optional
         surface albedo [-].
     kab: float, optional
-        coefficient derived from as1, bs1 for estimating clear-sky radiation [degrees].
+        coefficient derived from as1, bs1 for estimating clear-sky radiation [-].
     as1: float, optional
         regression constant,  expressing the fraction of extraterrestrial reaching the
         earth on overcast days (n = 0) [-].
